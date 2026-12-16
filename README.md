@@ -54,3 +54,18 @@ The firmware decouples hardware peripherals from application state logic into de
 ├── CMakeLists.txt                # CMake build configuration (arm-none-eabi-gcc)
 ├── low_power_temprature.ioc      # STM32CubeMX hardware & clock configuration
 └── telemetry_monitor.py          # Python host serial parser & duty-cycle monitor
+```
+
+> **Build Note:** Vendor HAL/CMSIS driver directories (`Drivers/`) are intentionally excluded from version control to keep the repository focused on application logic. To build locally, open `low_power_temprature.ioc` in **STM32CubeMX** to regenerate the vendor drivers, then compile via **CMake**.
+
+---
+
+## Host Monitor Usage
+
+1. Connect the **Nucleo-F411RE** via USB (ST-Link Virtual COM Port @ `115200 baud`).
+2. Install `pyserial` and launch the monitor script:
+   ```bash
+   pip install pyserial
+   python telemetry_monitor.py
+   ```
+3. Press the blue **User Button (B1)** on the board for an immediate EXTI wake-up or wait 10 seconds for the periodic RTC wake-up interrupt.
